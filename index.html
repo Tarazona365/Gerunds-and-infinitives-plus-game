@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerunds & Infinitives | Campuslands Interactive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .heading-font { font-family: 'Outfit', sans-serif; }
+        .gradient-text {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Game Specific Styles */
+        .game-glass {
+            background: rgba(255, 255, 255, 1);
+            border: 2px solid #e2e8f0;
+            border-radius: 2rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        .btn-choice {
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .btn-choice:active { transform: scale(0.95); }
+        .correct {
+            background-color: #10b981 !important;
+            border-color: #059669 !important;
+            color: white !important;
+            transform: scale(1.02);
+        }
+        .incorrect {
+            background-color: #ef4444 !important;
+            border-color: #dc2626 !important;
+            color: white !important;
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            z-index: 50;
+            animation: fall 3s linear forwards;
+        }
+        @keyframes fall {
+            to { transform: translateY(500px) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header / Branding -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-700 to-blue-600 text-white shadow-xl">
+        <div class="max-w-5xl mx-auto px-6 py-12 text-center md:text-left flex flex-col md:flex-row items-center justify-between">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                    <i class="fa-solid fa-graduation-cap text-4xl text-blue-200"></i>
+                    <h1 class="text-3xl font-bold tracking-tight heading-font">Campuslands English</h1>
+                </div>
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 heading-font">Gerunds & Infinitives</h2>
+                <p class="text-blue-100 text-lg md:text-xl max-w-2xl font-light">
+                    Level B1 Intermediate • Master verbs followed by <strong>-ing</strong> and <strong>to + verb</strong>.
+                </p>
+            </div>
+            <div class="hidden md:block">
+                <i class="fa-solid fa-rocket text-8xl text-white opacity-20"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-12">
+
+        <!-- Explanation Section -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8">
+            <h3 class="text-2xl font-bold mb-4 bg-gradient-to-r from-blue-800 to-blue-500 gradient-text heading-font">The Golden Rule</h3>
+            <p class="text-slate-600 mb-6">The form of the second verb is determined entirely by the <strong>first verb</strong>.</p>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-blue-50 rounded-xl p-6 border-l-4 border-blue-500">
+                    <h4 class="text-xl font-bold text-blue-900 mb-2">Gerund (+ -ing)</h4>
+                    <p class="mb-3 text-slate-700 text-sm">Common for feelings, finishing actions, or suggestions.</p>
+                    <p class="font-mono bg-white p-2 rounded text-xs shadow-sm">I enjoy <strong>working</strong> here.</p>
+                </div>
+                <div class="bg-cyan-50 rounded-xl p-6 border-l-4 border-cyan-500">
+                    <h4 class="text-xl font-bold text-cyan-900 mb-2">Infinitive (to + verb)</h4>
+                    <p class="mb-3 text-slate-700 text-sm">Common for plans, hopes, and decisions.</p>
+                    <p class="font-mono bg-white p-2 rounded text-xs shadow-sm">I want <strong>to finish</strong> early.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Reference Lists -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- List 1 -->
+            <section class="bg-white rounded-2xl shadow-md border-t-8 border-blue-600 p-6">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-rotate text-blue-600"></i> + Gerund</h3>
+                <ul class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700 mb-4">
+                    <li>Enjoy</li><li>Mind</li><li>Finish</li><li>Avoid</li><li>Suggest</li><li>Keep</li>
+                </ul>
+            </section>
+            <!-- List 2 -->
+            <section class="bg-white rounded-2xl shadow-md border-t-8 border-cyan-500 p-6">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-arrow-right text-cyan-500"></i> + Infinitive</h3>
+                <ul class="grid grid-cols-2 gap-2 text-sm font-semibold text-slate-700 mb-4">
+                    <li>Want</li><li>Need</li><li>Decide</li><li>Hope</li><li>Plan</li><li>Promise</li>
+                </ul>
+            </section>
+            <!-- List 3 -->
+            <section class="bg-white rounded-2xl shadow-md border-t-8 border-indigo-500 p-6">
+                <h3 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-triangle-exclamation text-indigo-500"></i> Both</h3>
+                <p class="text-xs text-slate-500 mb-2 italic">Meaning changes with <strong>Stop</strong>:</p>
+                <p class="text-[10px] bg-slate-50 p-2 rounded">
+                    <strong>Stop + ing:</strong> Quit a habit.<br>
+                    <strong>Stop + to:</strong> Pause to do something else.
+                </p>
+            </section>
+        </div>
+
+        <!-- THE BIG GAME SECTION -->
+        <section id="game-section" class="mt-12 bg-slate-200 rounded-3xl p-4 md:p-8 shadow-inner relative overflow-hidden">
+            <div id="game-container" class="game-glass max-w-4xl mx-auto p-8 relative min-h-[600px] flex flex-col justify-center">
+                
+                <!-- Start Screen -->
+                <div id="start-screen" class="text-center py-12">
+                    <div class="inline-block bg-blue-100 text-blue-600 p-6 rounded-full mb-6">
+                        <i class="fa-solid fa-gamepad text-6xl"></i>
+                    </div>
+                    <h2 class="text-5xl font-800 text-slate-900 mb-4 heading-font">Classroom Challenge</h2>
+                    <p class="text-xl text-slate-600 mb-10">Shuffle the 14 sentences and test the class!</p>
+                    <button onclick="startGame()" class="bg-blue-600 hover:bg-blue-700 text-white text-3xl font-bold py-6 px-12 rounded-full shadow-xl transform transition hover:scale-105 active:scale-95">
+                        START THE GAME
+                    </button>
+                </div>
+
+                <!-- Quiz Screen -->
+                <div id="quiz-screen" class="hidden h-full">
+                    <div class="flex justify-between items-center mb-6">
+                        <div class="text-lg font-bold text-blue-600">
+                            Sentence <span id="current-q">1</span> of 14
+                        </div>
+                        <div class="text-lg font-bold text-orange-500">
+                            Class Score: <span id="score">0</span>
+                        </div>
+                    </div>
+
+                    <div class="w-full bg-slate-100 rounded-full h-3 mb-10">
+                        <div id="progress-bar" class="bg-blue-500 h-3 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+
+                    <div class="text-center mb-10">
+                        <h2 id="question-text" class="text-3xl md:text-4xl font-bold text-slate-800 leading-tight min-h-[100px]">
+                            <!-- Question injected here -->
+                        </h2>
+                        <p id="verb-hint" class="text-xl text-blue-500 font-semibold mt-4 bg-blue-50 inline-block px-4 py-1 rounded-lg">
+                            <!-- Hint injected here -->
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <button id="opt1" onclick="checkAnswer(this)" class="btn-choice bg-white border-2 border-slate-200 hover:border-blue-400 p-6 rounded-2xl text-2xl font-bold text-slate-700 shadow-sm"></button>
+                        <button id="opt2" onclick="checkAnswer(this)" class="btn-choice bg-white border-2 border-slate-200 hover:border-blue-400 p-6 rounded-2xl text-2xl font-bold text-slate-700 shadow-sm"></button>
+                    </div>
+
+                    <div id="feedback" class="mt-8 text-center h-12 text-2xl font-bold"></div>
+                </div>
+
+                <!-- Result Screen -->
+                <div id="result-screen" class="hidden text-center py-12">
+                    <div id="trophy-icon" class="text-8xl text-yellow-500 mb-6">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h2 class="text-5xl font-800 text-slate-900 mb-4 heading-font">Game Complete!</h2>
+                    <p class="text-3xl text-slate-700 mb-8">The class got <span id="final-score" class="font-bold text-blue-600">0</span> correct!</p>
+                    <div id="rank-message" class="text-xl text-slate-500 font-medium mb-10"></div>
+                    <button onclick="resetGame()" class="bg-slate-800 hover:bg-black text-white text-xl font-bold py-4 px-10 rounded-full transition">
+                        PLAY AGAIN (RESHUFFLE)
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t py-8 text-center text-slate-400 text-sm">
+        <p>&copy; 2026 Campuslands Education • Built for Classroom Interaction</p>
+    </footer>
+
+    <script>
+        const questions = [
+            { q: "I enjoy _______ in Python late at night.", hint: "code", options: ["coding", "to code"], correct: "coding" },
+            { q: "Would you mind _______ me with this project?", hint: "help", options: ["helping", "to help"], correct: "helping" },
+            { q: "She finally finished _______ her thesis yesterday.", hint: "write", options: ["writing", "to write"], correct: "writing" },
+            { q: "You should avoid _______ the same mistake twice.", hint: "make", options: ["making", "to make"], correct: "making" },
+            { q: "I suggest _______ a break before the next meeting.", hint: "take", options: ["taking", "to take"], correct: "taking" },
+            { q: "Please keep _______ until you feel confident.", hint: "practice", options: ["practicing", "to practice"], correct: "practicing" },
+            { q: "They want _______ more about data science.", hint: "learn", options: ["learning", "to learn"], correct: "to learn" },
+            { q: "We need _______ the report by Friday.", hint: "finish", options: ["finishing", "to finish"], correct: "to finish" },
+            { q: "He decided _______ at Campuslands this year.", hint: "study", options: ["studying", "to study"], correct: "to study" },
+            { q: "I hope _______ you at the conference.", hint: "see", options: ["seeing", "to see"], correct: "to see" },
+            { q: "We plan _______ the app tomorrow.", hint: "launch", options: ["launching", "to launch"], correct: "to launch" },
+            { q: "I promise _______ you with the migration.", hint: "help", options: ["helping", "to help"], correct: "to help" },
+            { q: "I stopped _______ soda to improve my health.", hint: "drink (quit the habit)", options: ["drinking", "to drink"], correct: "drinking" },
+            { q: "I stopped _______ water during my long run.", hint: "drink (paused to do it)", options: ["drinking", "to drink"], correct: "to drink" }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let canAnswer = true;
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function startGame() {
+            shuffle(questions);
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score').innerText = "0";
+            showQuestion();
+        }
+
+        function showQuestion() {
+            canAnswer = true;
+            const q = questions[currentQuestion];
+            document.getElementById('question-text').innerHTML = q.q.replace("_______", `<span class="text-blue-600 border-b-4 border-blue-200">_______</span>`);
+            document.getElementById('verb-hint').innerText = `Verb: ${q.hint}`;
+            document.getElementById('opt1').innerText = q.options[0];
+            document.getElementById('opt2').innerText = q.options[1];
+            document.getElementById('current-q').innerText = currentQuestion + 1;
+            document.getElementById('progress-bar').style.width = `${((currentQuestion) / questions.length) * 100}%`;
+            document.getElementById('feedback').innerText = "";
+            
+            const btns = document.querySelectorAll('.btn-choice');
+            btns.forEach(btn => btn.className = "btn-choice bg-white border-2 border-slate-200 hover:border-blue-400 p-6 rounded-2xl text-2xl font-bold text-slate-700 shadow-sm");
+        }
+
+        function checkAnswer(btn) {
+            if (!canAnswer) return;
+            canAnswer = false;
+
+            const selected = btn.innerText;
+            const correct = questions[currentQuestion].correct;
+            const feedback = document.getElementById('feedback');
+
+            if (selected === correct) {
+                score++;
+                document.getElementById('score').innerText = score;
+                btn.classList.add('correct');
+                feedback.innerText = "CORRECT! 🌟";
+                feedback.className = "mt-8 text-center h-12 text-2xl font-bold text-green-500";
+            } else {
+                btn.classList.add('incorrect');
+                feedback.innerText = `Correct answer: ${correct}`;
+                feedback.className = "mt-8 text-center h-12 text-2xl font-bold text-red-500";
+            }
+
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1800);
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-score').innerText = score;
+            
+            let msg = "";
+            if (score === 14) {
+                msg = "LEGENDARY! The class is ready for the B2 level!";
+                createConfetti();
+            } else if (score > 10) msg = "Great job! A very solid score.";
+            else msg = "Good effort! Let's review the lists above and try again.";
+            
+            document.getElementById('rank-message').innerText = msg;
+        }
+
+        function resetGame() {
+            startGame();
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('game-container');
+            for(let i=0; i<40; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 90 + '%';
+                conf.style.top = '0';
+                conf.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 50%)`;
+                conf.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                container.appendChild(conf);
+            }
+        }
+    </script>
+</body>
+</html>
